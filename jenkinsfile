@@ -1,0 +1,48 @@
+pipeline {
+    agent any
+
+    environment {
+        // Set Java and Maven paths if needed
+        JAVA_HOME = 'C:\\Program Files\\Java\\jdk-17'
+        PATH = "${env.JAVA_HOME}\\bin;C:\\apache-maven-3.9.3\\bin;${env.PATH}"
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                // Replace with your GitHub repository URL
+                git branch: 'main', url: 'https://github.com/yourusername/MyPipelineRepo.git'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo 'Building project...'
+                bat 'mvn clean install'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Running tests...'
+                bat 'mvn test'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Deploying application...'
+                // Add deployment commands here if any
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Pipeline completed successfully!'
+        }
+        failure {
+            echo 'Pipeline failed. Check logs for details.'
+        }
+    }
+}
